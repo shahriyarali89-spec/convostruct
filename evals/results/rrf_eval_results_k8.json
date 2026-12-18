@@ -1,0 +1,370 @@
+{
+  "evaluation": {
+    "timestamp": "2026-12-08T04:49:02",
+    "retriever": "bm25+vector+rrf",
+    "embedding_model": "gemini-embedding-2",
+    "retrieval_top_k": 10,
+    "rrf_top_k": 8,
+    "golden_set": "evals/retriever_golden_dataset.json",
+    "provider": "aicredits.in",
+    "judge_model": "anthropic/claude-haiku-5.5",
+    "golden_questions": 20,
+    "threshold": 0.7,
+    "batch_size": 5,
+    "wait_between_batches": 3
+  },
+  "metrics": [
+    {
+      "name": "Contextual Recall",
+      "average_score": 1.0,
+      "evaluated_questions": 20
+    },
+    {
+      "name": "Contextual Precision",
+      "average_score": 0.8686,
+      "evaluated_questions": 20
+    }
+  ],
+  "test_cases": [
+    {
+      "question": "how many test cases was QA still sitting on at the start?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because both relevant nodes, the first and second nodes in the retrieval contexts, directly state that QA had 23 test cases left, and they are ranked above all irrelevant nodes. The remaining nodes, ranked third through eighth, discuss the smoke-test checklist, regression suite, load tests, release readiness, sign-off, and post-launch scenarios, none of which give the starting test case count. Great job on the clean ranking!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "what did emma need from the checkout api?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because every relevant node in the retrieval contexts is ranked above every irrelevant one. The first four nodes are all relevant: the first notes that 'The checkout endpoint now returns the delivery estimate,' the second is the direct answer where Emma says 'I need the final API response format today. The current checkout response doesn't contain the delivery estimate required by the UI,' the third gives background on the checkout API dependency, and the fourth confirms that 'No API contract change is expected. The checkout response should remain the same.' The irrelevant nodes, covering idempotency keys, the 30-day project summary, monitoring dashboards, and frontend timeout retries, all appear only after these, so the ranking is perfect.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "so are we keeping the blue checkout button or is it changing?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.6666666666666666,
+          "reason": "The score is 0.67 because the first node in the retrieval contexts is highly relevant, stating 'Let's use the darker green version' in answer to whether the blue checkout button is kept. However, the only other relevant node is the sixth node, which is only weakly relevant since it 'suggests the checkout UI is still being changed' without mentioning the button itself. It is ranked below four irrelevant nodes: the second node ('covers incident dashboards, checkout errors, and support procedures'), the third node ('covers idempotency handling and duplicate-order regression tests'), the fourth node (its button 'is a different button and not the blue checkout button decision'), and the fifth node (its answer 'concerns the API contract, not the checkout button's color or design'). These irrelevant nodes ranked above the weakly relevant sixth node lower the score.",
+          "success": false
+        }
+      ]
+    },
+    {
+      "question": "that payment page was messed up on small phones, did anyone fix it?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.9428571428571428,
+          "reason": "The score is 0.94 because the relevant nodes at ranks 1 through 4 are ranked above the irrelevant nodes at ranks 5 and 6, and the rank 8 irrelevant node is correctly placed last. The score is not higher because the most direct confirmation, the node at rank 7 where 'Emma states, I also fixed the mobile payment layout issue. The smaller-screen test now passes,' is ranked below two irrelevant nodes. The rank 5 node, which 'does not mention the mobile payment layout or small screens,' and the rank 6 node, which 'does not mention the mobile layout issue or the smaller-screen test,' sit above it. Additionally, the rank 3 node, which 'does not mention the fix itself,' and the rank 4 node, which is only 'remotely relevant,' rank above the rank 7 node.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "where are the prod secrets supposed to live? pls dont say git",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.9583333333333334,
+          "reason": "The score is 0.96 because the first five nodes in the retrieval contexts are all relevant, and they directly answer the question. The first node states that \"secrets should be added through the deployment secret manager, not committed to Git,\" and the fifth node confirms that John will \"configure the secret manager this afternoon.\" The score is not a perfect 1.0 because the last relevant node, ranked eighth, is only weakly related. It is described as \"only remotely related\" and \"weakly supports the claim that the secret manager is in use.\" It sits below two irrelevant nodes, the sixth and seventh nodes in the retrieval contexts, which are described as covering \"frontend design, launch status, and task counts\" and \"load-test scenarios, latency monitoring, and payment sandbox rate limits.\" Both of those irrelevant nodes are ranked above a relevant node, which lowers precision slightly.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "what if someone keeps firing an old webhook at us again and again, are we covered?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.8972222222222221,
+          "reason": "The score is 0.90 because the first three nodes in the retrieval contexts are strongly relevant, with the first noting webhook signature validation and the third confirming it is complete. The fifth node is also highly relevant, stating \"Timestamp validation and replay protection are complete.\" It is not higher because the fourth node, which is irrelevant, \"Nothing about webhooks, timestamps, replay protection, or security regression tests\", ranks above the relevant fifth node. The seventh node is also irrelevant, as it \"does not mention webhooks, timestamp validation, replay protection, or the security regression tests, so it adds nothing to the expected output,\" and it sits above the relevant eighth node. The sixth node is only weakly relevant, described as \"only a tangential link to webhook verification,\" and the eighth node is about payments rather than webhooks, so both pull precision down.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "who caught that we could end up with double orders?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.7333333333333333,
+          "reason": "The score is 0.73 because the first node in the retrieval contexts directly answers the question with Olivia's and Mike's exchange about duplicate orders, and the fifth node confirms the duplicate-order issue was tested. However, irrelevant nodes are ranked above relevant ones. The second node in the retrieval contexts, which 'never mentions duplicate checkout requests, duplicate orders, or who identified that risk,' sits above the relevant third, fifth, and sixth nodes. The fourth node, which 'does not mention duplicate orders, concurrent checkout requests, or Olivia or Mike identifying a problem,' also ranks above the relevant fifth and sixth nodes. The third and sixth nodes are only 'remotely useful' and do not say who first caught the issue, and the seventh and eighth irrelevant nodes sit at the bottom, adding no value.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "if a release goes bad can we just roll the db back too?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.6926190476190476,
+          "reason": "The score is 0.69 because relevant nodes are interleaved with irrelevant ones rather than consistently ranked first. The first node in the retrieval contexts is relevant, but the second node is irrelevant because it offers nothing about \"whether database rollback is reliable or about irreversible migrations.\" The third node is relevant only \"loosely,\" and the fourth node is irrelevant since it does not \"discuss database rollback or migrations.\" The most directly relevant node, the fifth, which states \"Database rollback is more complicated because some migrations are irreversible,\" is ranked below these weaker nodes. The sixth node is irrelevant because it covers \"launch status, checkout performance,\" and the seventh and eighth nodes are relevant but only \"remotely useful\" and \"remotely relevant.\" Because irrelevant nodes appear ahead of the strongest match, the score is reduced.",
+          "success": false
+        }
+      ]
+    },
+    {
+      "question": "are we gonna get pinged every single time someone's card gets declined?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.7116666666666667,
+          "reason": "The score is 0.71 because the first node in the retrieval contexts is strongly relevant, stating 'We should avoid alerting on normal declines. The alert should focus on abnormal changes,' but irrelevant nodes are ranked above several relevant ones. The second node in the retrieval contexts says it 'says nothing about alerting logic, thresholds, or baselines,' and it sits above the relevant third node. The fourth node in the retrieval contexts, which notes that 'None of it concerns alerting on declines or abnormal changes,' ranks above the relevant fifth and sixth nodes. The seventh node in the retrieval contexts, which 'does not mention alerting, thresholds, declines, or baselines,' pushes the relevant eighth node to the bottom, even though that node addresses tuning alerts with 'We can tune it after production traffic gives us better data.' The score stays at 0.71 because the relevant nodes at ranks 1, 3, 5, 6, and 8 are still present, but the irrelevant nodes at ranks 2, 4, and 7 lower the precision.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "why wont the load test show how payments really behave in prod?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.925,
+          "reason": "The score is 0.93 because the first four nodes in the retrieval contexts are all relevant, and the first node directly answers the question by noting that the payment sandbox's rate limits mean the load test won't represent production payment traffic. The score is not higher because the eighth node, which is only remotely useful and does not explain the rate-limit reason for the divergence, is ranked below three irrelevant nodes. The fifth, sixth, and seventh nodes, which cover disaster recovery, frontend progress, and deployment pipelines, are described as 'not relevant' and sit between the relevant nodes and that last one, so a relevant node is ranked lower than irrelevant ones.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "day before the freeze, was anything still missing from the release checklist?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the only relevant node, ranked first in the retrieval contexts, directly answers the question by stating that on Day 19, the day before the freeze, the release checklist still needed final documentation links. Every irrelevant node was ranked below it, so the ranking perfectly separates useful information from noise. The first node's reason notes that Mike raised the missing documentation links and John committed to adding them, which is exactly what the input asks for.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "once the release candidate got locked, can we still sneak changes in?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.8666666666666667,
+          "reason": "The score is 0.87 because the first two nodes in the retrieval contexts, ranked 1st and 2nd, are relevant: the 1st states 'From this point forward, only critical fixes should be considered' and the 2nd notes 'No scope changes from here,' which directly answers whether changes can be made after the freeze. It is not higher because the 3rd node, which 'does not say anything about whether changes can be made after the candidate is frozen,' and the 4th node, which 'does not mention the release candidate freeze or what changes are allowed after it,' rank above the relevant 5th node, which states 'Frontend build is frozen except for critical fixes.' The 6th, 7th, and 8th nodes are also irrelevant and do not address post-freeze changes, so they further lower precision.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "how is support supposed to know if a payment got declined, is stuck pending or went thru?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because every relevant node is ranked above every irrelevant node. The first node is the core source, stating that 'Support needs a way to identify whether a payment was declined, pending, or completed' and that 'The order API already exposes the payment state internally,' and the second node is also relevant, noting that payment failure messages 'now distinguish between a declined payment and a temporary provider failure.' All six remaining nodes, including the third through eighth, are irrelevant, since they cover topics like idempotency keys, webhook verification, release readiness, monitoring dashboards, and load testing without addressing how support identifies payment states. Because the relevant nodes occupy the top two ranks, the ranking is ideal and the score is perfect.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "on launch day, what time did we officially launch and were there any critical defects?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.8766666666666666,
+          "reason": "The score is 0.88 because six of the eight nodes in the retrieval contexts are relevant, and most of them are ranked above the irrelevant ones. The first node, which records the official launch at '[09:30] Josh: NovaCart is officially launched,' and the second node, which confirms the October 30 deployment window and notes 'QA has no open critical defects,' both rank highly. The score is not higher because the third node, described as 'a planning message for a first-week review' that 'does not report a launch time or any defect status,' is irrelevant but ranks above the relevant fourth, fifth, and sixth nodes. Those nodes provide the pre-launch defect status and post-launch confirmation that 'No critical production defect blocked launch.' The seventh and eighth nodes are irrelevant and correctly ranked last.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "whos bringing what to the first week review?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.961734693877551,
+          "reason": "The score is 0.96 because seven of the eight nodes in the retrieval contexts are relevant and most are ranked at the top. The main shortfall is that the fourth node, which is irrelevant, is ranked above the seventh and eighth nodes, which are relevant. Its content is described as \"Ryan's QA scenarios, John's next deployment plan, and the launch outcome, none of which are attributed to the first-week review assignments in the expected output,\" so it should have been ranked below the relevant nodes at ranks 7 and 8. The first five nodes and the seventh node are all directly tied to the assignments or topics in the expected output, which is why the score remains high.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "order confirmation was crawling at one point.. what caused it, howd we fix it, and did the fix actually hold up?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.7595238095238095,
+          "reason": "The score is 0.76 because the relevant nodes in the retrieval contexts are mostly ranked above the irrelevant ones, but several irrelevant nodes are interleaved among them. The first node is relevant but only weakly so, as it is described as \"only indirectly related to whether the fix held up,\" yet it ranks above the fourth node, which states the cause and fix directly with \"The API waits for a downstream notification before returning the final response.\" The second node is irrelevant, covering \"Checkout latency is lower than our alert threshold,\" and it ranks above the relevant third and fourth nodes. The fifth node is irrelevant, covering the \"inventory query optimization and payment webhook work,\" and it ranks above the relevant sixth and seventh nodes, which report the symptom and the stable result. The third node is only \"remotely relevant\" and ranks above the more direct fourth node. Overall, the irrelevant second and fifth nodes, along with the weakly relevant first and third nodes placed ahead of stronger ones, lower the precision.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "why did we end up pushing back the launch date?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.7095238095238094,
+          "reason": "The score is 0.71 because the relevant nodes in the retrieval contexts (ranks 1, 3, 5, and 7) are interleaved with irrelevant nodes (ranks 2, 4, 6, and 8) instead of all being ranked above them. The irrelevant node at rank 2 says it \"does not mention the launch date or any reason for a schedule change,\" yet it sits above the relevant node at rank 3, which states \"The launch date remains October 30.\" The irrelevant nodes at ranks 4, 6, and 8 likewise push down the relevant nodes at ranks 5 and 7, which say \"The launch date remains unchanged for now\" and \"NovaCart launched successfully on October 30.\" The first node is the strongest, but the score drops as each later relevant node is preceded by more irrelevant ones.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "did the second deploy rehearsal hit the same problem as the first one?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.8583333333333332,
+          "reason": "The score is 0.86 because the top three retrieval contexts are relevant and directly answer whether the second rehearsal hit the same problem, with the third node stating that the second rehearsal's 'Deployment and rollback completed within the expected procedure.' The score is not higher because irrelevant nodes are ranked above two relevant ones: the fourth node, which says 'The deployment rehearsal remains scheduled for tomorrow morning' but otherwise covers 'payment failure messages, dashboards, and API error codes,' and the fifth node, which is 'early launch-planning content about frontend progress, checkout API readiness, and slow order confirmation,' both appear before the sixth node, which is only 'remotely useful because it concerns the notification worker.' The seventh node, which covers 'idempotency handling, duplicate-order tests, and the frontend checkout retry behavior,' also sits above the eighth node, which is 'remotely useful because it covers the rollback path being rehearsed.'",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "how much faster did that inventory query get, and did it stay fast once we were live?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.9821428571428571,
+          "reason": "The score is 0.98 because the retrieval contexts rank nearly all relevant nodes above irrelevant ones. The first six nodes, and the eighth, directly support the answer, including the top node's figures of speed dropping 'from about 2.8 seconds to 420 milliseconds' and the later node stating 'Inventory performance is stable under production traffic.' It is not a perfect 1.0 because the seventh node in the retrieval contexts is irrelevant. It concerns rollback rehearsal, saying only 'Database and inventory recovery were clean during the rehearsal,' which addresses recovery rather than query speed or post-launch performance. Because it sits above the relevant eighth node, it slightly lowers the precision score.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "what all did we do to prevent duplicate orders or charging a customer twice?",
+      "metrics": [
+        {
+          "name": "Contextual Recall",
+          "score": 1.0,
+          "reason": null,
+          "success": true
+        },
+        {
+          "name": "Contextual Precision",
+          "score": 0.8303571428571428,
+          "reason": "The score is 0.83 because the first two nodes in the retrieval contexts are relevant, directly covering duplicate-order prevention ('I'll add idempotency handling to the checkout request') and the payment link ('I've connected the checkout request key to the payment request'), and the fourth node confirms 'Idempotency handling is implemented for checkout requests'. It is not higher because the third node in the retrieval contexts, which covers 'a production deployment rehearsal, notification worker restart delays, and a readiness check,' is irrelevant and sits between relevant nodes. The fifth and sixth nodes are also irrelevant, covering 'the inventory optimization' and 'a load test,' and they rank above the seventh node, which is relevant ('payment idempotency tests passed') but is pushed lower by them.",
+          "success": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-dotenv
+pydantic
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-google-genai
+langchain-openai
+langchain-qdrant
+qdrant-client
+rank-bm25
+sentence-transformers
+deepeval
+pytest

@@ -1,0 +1,677 @@
+{
+  "evaluation": {
+    "timestamp": "2026-12-10T00:08:15",
+    "evaluated": "end-to-end rag pipeline",
+    "retriever": "bm25+vector+rrf+reranker",
+    "embedding_model": "gemini-embedding-2",
+    "retrieval_top_k": 10,
+    "reranker_top_k": 6,
+    "provider": "aicredits.in",
+    "generator_model": "openai/gpt-6-luna",
+    "golden_set": "evals/retriever_golden_dataset.json",
+    "judge_model": "anthropic/claude-haiku-5.5",
+    "golden_questions": 20,
+    "threshold": 0.7,
+    "batch_size": 5,
+    "wait_between_batches": 5
+  },
+  "metrics": [
+    {
+      "name": "Contextual Relevancy",
+      "average_score": 0.316665,
+      "evaluated_questions": 20
+    },
+    {
+      "name": "Faithfulness",
+      "average_score": 1,
+      "evaluated_questions": 20
+    },
+    {
+      "name": "Answer Relevancy",
+      "average_score": 1,
+      "evaluated_questions": 20
+    }
+  ],
+  "test_cases": [
+    {
+      "question": "how many test cases was QA still sitting on at the start?",
+      "retrieved_chunks": [
+        "day_01_chunk_02",
+        "day_01_chunk_01",
+        "day_21_chunk_01",
+        "day_14_chunk_01",
+        "day_24_chunk_01",
+        "day_19_chunk_01"
+      ],
+      "answer": "QA had **23 test cases left** at the start: “From QA, we have 23 test cases left.” (Day 1, day_01_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.08695652173913043,
+          "reason": "The score is 0.09 because nearly all of the retrieval context covers deployment, monitoring, alerts, scheduling, and API work, such as 'The target is October 30' and 'Five seconds remains the checkout latency threshold'. Only a few statements address QA test cases, like 'From QA, we have 23 test cases left.' and 'QA has 23 test cases left.', and these are outnumbered by the irrelevant content.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the question about how many test cases QA was still sitting on at the start. Great job staying fully on-topic!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "what did emma need from the checkout api?",
+      "retrieved_chunks": [
+        "day_01_chunk_01",
+        "day_01_chunk_02",
+        "day_30_chunk_01",
+        "day_23_chunk_01",
+        "day_03_chunk_01",
+        "day_11_chunk_01"
+      ],
+      "answer": "Emma needed the final checkout API response format, including a delivery estimate for the UI: “The current checkout response doesn't contain the delivery estimate required by the UI.” (Day 1, Chunk day_01_chunk_02)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.11428571428571428,
+          "reason": "The score is 0.11 because most of the retrieval context covers unrelated topics such as inventory latency, QA test cases, monitoring dashboards, webhook signatures, and deployment tasks, none of which mention Emma's needs from the checkout API. Only a few statements are relevant, such as 'Emma needs the final API response format today for the frontend' and 'The current checkout response does not contain the delivery estimate required by the UI,' which identify what Emma needed. These are heavily outweighed by the irrelevant content.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the question about what Emma needed from the checkout API. Great job staying focused and on-topic!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "so are we keeping the blue checkout button or is it changing?",
+      "retrieved_chunks": [
+        "day_02_chunk_02",
+        "day_21_chunk_01",
+        "day_01_chunk_01",
+        "day_11_chunk_01",
+        "day_24_chunk_01",
+        "day_06_chunk_01"
+      ],
+      "answer": "It’s changing to darker green: “Let's use the darker green version” (Day 2, Chunk day_02_chunk_02).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.08823529411764706,
+          "reason": "The score is 0.09 because most of the retrieval context (backend APIs, monitoring, payments, inventory, alerts, and scheduling) does not address the checkout button, and the reasons for irrelevancy repeatedly confirm this. Only a few statements are relevant, such as 'Emma asked whether the team is keeping the blue checkout button,' 'Josh said to use the darker green version,' and 'Emma will update the checkout button as part of the responsive layout work.' These directly answer the input, but they are heavily outnumbered by irrelevant content.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input's question about whether the blue checkout button is being kept or changed. Great job staying focused on the question!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "that payment page was messed up on small phones, did anyone fix it?",
+      "retrieved_chunks": [
+        "day_04_chunk_01",
+        "day_27_chunk_01",
+        "day_12_chunk_01",
+        "day_01_chunk_02",
+        "day_23_chunk_01",
+        "day_14_chunk_01"
+      ],
+      "answer": "Yes—Emma said, “I also fixed the mobile payment layout issue. The smaller-screen test now passes.” (Day 4, Chunk day_04_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.13432835820895522,
+          "reason": "The score is 0.13 because most of the retrieval context covers unrelated topics such as webhooks, load testing, monitoring, and deployment, as the irrelevancy reasons note. Only a few statements address the small-phone payment page, such as 'Emma fixed the mobile payment layout issue, and the smaller-screen test now passes,' but these are contradicted by 'The mobile layout breaks on smaller screens on the payment page' and 'I'll fix the responsive layout tomorrow,' so the status is unclear.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses the user's question about whether the payment page issue on small phones was fixed. Great job staying fully on topic!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "where are the prod secrets supposed to live? pls dont say git",
+      "retrieved_chunks": [
+        "day_02_chunk_02",
+        "day_02_chunk_01",
+        "day_08_chunk_01",
+        "day_09_chunk_01",
+        "day_03_chunk_02",
+        "day_30_chunk_02"
+      ],
+      "answer": "Production secrets are supposed to live in the deployment secret manager, not Git: “secrets should be added through the deployment secret manager, not committed to Git” (Day 2, Chunk day_02_chunk_02).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.20588235294117646,
+          "reason": "The score is 0.21 because most of the retrieval context (checkout buttons, query tuning, webhooks, refunds, duplicate orders, QA plans) is irrelevant to where production secrets belong, as the reasons note for statements like 'Are we keeping the blue checkout button?' and 'run the complete payment regression suite'. Only a few statements directly answer the input, such as 'Secrets should be added through the deployment secret manager, not committed to Git' and 'keep secrets only in the secret manager', but these are heavily outnumbered by off-topic content.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the output has no irrelevant statements and fully addresses the input's question about where production secrets should live, while also respecting the user's constraint of not recommending git.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "what if someone keeps firing an old webhook at us again and again, are we covered?",
+      "retrieved_chunks": [
+        "day_03_chunk_02",
+        "day_09_chunk_01",
+        "day_04_chunk_01",
+        "day_08_chunk_01",
+        "day_30_chunk_02",
+        "day_03_chunk_01"
+      ],
+      "answer": "Yes—replayed or repeated webhooks are covered: “Timestamp validation and replay protection are complete,” and “The security regression tests pass, including repeated webhook events” (Day 9, day_09_chunk_01).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.2647058823529412,
+          "reason": "The score is 0.26 because most of the retrieval context covers deployment, inventory, checkout, and UI topics that do not address repeated or old webhooks. Only a few statements are relevant, such as \"Timestamp validation and replay protection are complete\" and \"The security regression tests pass, including repeated webhook events.\" Several other relevant statements are plans rather than confirmed coverage (e.g., \"I'll add timestamp validation and a replay-window check\"), so the context gives only a partial answer to whether the system is covered.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the question about whether the system is protected when an old webhook is repeatedly fired. Great job staying focused on the user's concern!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "who caught that we could end up with double orders?",
+      "retrieved_chunks": [
+        "day_10_chunk_01",
+        "day_01_chunk_01",
+        "day_09_chunk_01",
+        "day_23_chunk_01",
+        "day_15_chunk_01",
+        "day_06_chunk_01"
+      ],
+      "answer": "Olivia caught it: “I noticed that two identical checkout requests can reach the order service almost simultaneously.” (Day 9, day_09_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.3125,
+          "reason": "The score is 0.31 because most of the retrieval context is irrelevant, with many statements on launch dates, frontend progress, logs, notifications, and rollbacks that never mention double orders. Only a few statements address the input, such as 'Olivia noticed that two identical checkout requests can reach the order service almost simultaneously,' which answers who caught the risk. The other relevant statements, like 'Idempotency handling is implemented for checkout requests' and 'Duplicate-order handling is now a priority,' cover the duplicate-order topic but not who identified it.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the input question about who caught the possibility of double orders. Great job staying focused on the question!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "if a release goes bad can we just roll the db back too?",
+      "retrieved_chunks": [
+        "day_13_chunk_01",
+        "day_15_chunk_01",
+        "day_04_chunk_02",
+        "day_06_chunk_01",
+        "day_22_chunk_01",
+        "day_01_chunk_02"
+      ],
+      "answer": "No—not as a routine fallback. Some database migrations are irreversible, so the team said to avoid depending on database rollback for normal application releases: “We should avoid depending on database rollback for normal application releases.” (Day 13, Chunk day_13_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.29411764705882354,
+          "reason": "The score is 0.29 because most of the retrieval context concerns unrelated topics such as notification workers, payment sandbox tests, frontend layout bugs, and load testing, as the irrelevancy reasons note (e.g., 'The statement refers to a readiness check for the worker, which has nothing to do with rolling back the database'). Only a few statements address the database directly, such as 'Database rollback is more complicated because some migrations are irreversible' and 'We should avoid depending on database rollback for normal application releases,' which together answer the question that a database rollback is not a simple option.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses whether the database can be rolled back alongside a bad release. Great job staying focused on the question!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "are we gonna get pinged every single time someone's card gets declined?",
+      "retrieved_chunks": [
+        "day_14_chunk_01",
+        "day_23_chunk_01",
+        "day_11_chunk_01",
+        "day_21_chunk_01",
+        "day_05_chunk_01",
+        "day_01_chunk_03"
+      ],
+      "answer": "No—normal card declines are not intended to trigger alerts; the plan is to alert on abnormal increases relative to the normal baseline: “We should avoid alerting on normal declines. The alert should focus on abnormal changes.” (Day 14, day_14_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.2982456140350877,
+          "reason": "The score is 0.30 because most of the retrieval context covers unrelated topics such as timeouts, deployment checklists, latency thresholds, and duplicate-order handling. Only a few statements address the question. 'Normal declines should be avoided when alerting, and the alert should focus on abnormal changes' and 'The alert will use a relative increase compared with the normal baseline' imply that individual declines won't trigger pings. However, these are buried among many irrelevant statements and never directly answer whether each declined card pings the team.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great job staying fully faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the input question about whether people will be notified every time a card is declined. Since nothing is off-topic, there is no deduction and the score cannot be improved further.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "why wont the load test show how payments really behave in prod?",
+      "retrieved_chunks": [
+        "day_05_chunk_01",
+        "day_04_chunk_02",
+        "day_04_chunk_01",
+        "day_18_chunk_01",
+        "day_17_chunk_01",
+        "day_12_chunk_01"
+      ],
+      "answer": "The load test uses a payment sandbox with rate limits, so its payment traffic won’t perfectly represent production. “The payment sandbox has rate limits, so the load test won't represent production payment traffic perfectly.” (Day 5, Chunk day_05_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.373134328358209,
+          "reason": "The score is 0.37 because most of the retrieval context is irrelevant, with many statements covering inventory metrics, UI fixes, deployment readiness, and scheduling that do not address the input. The few relevant statements, such as \"The payment sandbox has rate limits, so the load test won't represent production payment traffic perfectly\" and \"The payment-provider limits will be documented so that those responses are not interpreted as NovaCart failures,\" directly explain the gap, but they are outnumbered by off-topic content.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses why the load test may not reflect real production payment behavior. Great job staying focused on the question!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "day before the freeze, was anything still missing from the release checklist?",
+      "retrieved_chunks": [
+        "day_19_chunk_01",
+        "day_17_chunk_01",
+        "day_20_chunk_01",
+        "day_21_chunk_01",
+        "day_08_chunk_01",
+        "day_03_chunk_02"
+      ],
+      "answer": "Yes. The final documentation links were still missing: “The release checklist still needs the final documentation links” (Day 19, day_19_chunk_01). John said he would add them, but completion is not confirmed in that context.",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.640625,
+          "reason": "The score is 0.64 because the retrieval context includes a direct answer to the input, \"The release checklist still needs the final documentation links\", but much of it is off-target. Many statements describe completed work (e.g., \"QA has completed the full regression suite\") or post-freeze Day 20 status, which the irrelevancy reasons flag as not addressing what was missing the day before the freeze.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response grounded in the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the input question about whether anything was still missing from the release checklist the day before the freeze. Great work staying fully on topic!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "once the release candidate got locked, can we still sneak changes in?",
+      "retrieved_chunks": [
+        "day_20_chunk_01",
+        "day_21_chunk_01",
+        "day_19_chunk_01",
+        "day_04_chunk_02",
+        "day_03_chunk_02",
+        "day_17_chunk_01"
+      ],
+      "answer": "No—once the release candidate was frozen, only critical fixes were to be considered: “From this point forward, only critical fixes should be considered.” (Day 20, day_20_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.38461538461538464,
+          "reason": "The score is 0.38 because most of the retrieval context reports status, test results, or schedules, such as 'No new performance regressions were observed' and 'Payment and refund integration tests are complete', which do not address whether changes can still be made after the lock. Some statements do address the input, including 'From this point forward, only critical fixes should be considered', 'No scope changes from here', and 'Frontend build is frozen except for critical fixes', but these are outnumbered by irrelevant content.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great job staying fully grounded in the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input's question about whether changes can still be made once the release candidate is locked. Great work staying focused on the question!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "how is support supposed to know if a payment got declined, is stuck pending or went thru?",
+      "retrieved_chunks": [
+        "day_23_chunk_01",
+        "day_14_chunk_01",
+        "day_11_chunk_01",
+        "day_05_chunk_02",
+        "day_24_chunk_01",
+        "day_01_chunk_03"
+      ],
+      "answer": "Support is supposed to use the clearer customer-facing status; the API exposes the payment state internally. The context confirms the status text was completed, but not that it explicitly labels each state as declined, pending, or completed: “The updated customer-facing status text is also complete.” (Day 24, Chunk day_24_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.3275862068965517,
+          "reason": "The score is 0.33 because most of the retrieval context concerns release scheduling, alert thresholds, latency, idempotency, and inventory rather than payment status visibility for support. Only a few statements are relevant, such as 'Support needs a way to identify whether a payment was declined, pending, or completed' and 'I reviewed the payment failure messages. They now distinguish between a declined payment and a temporary provider failure,' which directly address the input, but they are outweighed by the many irrelevant items.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses how support can determine whether a payment was declined, is stuck pending, or went through. Nothing needs to be trimmed, so the response is fully on-topic and focused.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "on launch day, what time did we officially launch and were there any critical defects?",
+      "retrieved_chunks": [
+        "day_24_chunk_01",
+        "day_04_chunk_02",
+        "day_30_chunk_01",
+        "day_30_chunk_02",
+        "day_05_chunk_01",
+        "day_27_chunk_01"
+      ],
+      "answer": "The official launch time isn’t stated in the retrieved context. No critical defect blocked launch: “No critical production defect blocked launch” (Day 30, Chunk day_30_chunk_01).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.4153846153846154,
+          "reason": "The score is 0.42 because most of the retrieval context is irrelevant, including pre-launch planning, future suggestions, and monitoring details that never state an official launch time. Only a few statements address the input, such as \"No critical production defect blocked launch\" and \"QA has no open critical defects.\" None give the actual launch time, and statements like \"The launch date remains October 30\" describe a planned date, not what happened on launch day.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response fully grounded in the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the input's two questions about the launch time and whether any critical defects occurred. Great work staying fully on-topic!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "whos bringing what to the first week review?",
+      "retrieved_chunks": [
+        "day_29_chunk_01",
+        "day_28_chunk_01",
+        "day_27_chunk_01",
+        "day_19_chunk_01",
+        "day_17_chunk_01",
+        "day_30_chunk_03"
+      ],
+      "answer": "The following contributions were assigned for the first-week production review:\n\n- Error rates, checkout latency, payment failures, notification retries, and inventory latency | Daniel | “I'll compile error rates, checkout latency, payment failures, notification retries, and inventory latency.” (Day 29, Chunk day_29_chunk_01)\n- Number of five-second checkout threshold breaches | Mike | “Include the number of five-second checkout threshold breaches, even if there were none.” (Day 29, Chunk day_29_chunk_01)\n- Inventory performance comparison: original baseline vs. production | Olivia | “I'll provide the inventory performance comparison between the original baseline and production.” (Day 29, Chunk day_29_chunk_01)\n- API reliability and webhook rejection metrics | Adam | “I'll summarize API reliability and webhook rejection metrics.” (Day 29, Chunk day_29_chunk_01)\n- Payment-provider behavior and refund completion rates | Sophia | “I'll summarize payment-provider behavior and refund completion rates.” (Day 29, Chunk day_29_chunk_01)\n- Production incidents and customer-impacting defects | Ryan | “I'll summarize production incidents and customer-impacting defects.” (Day 29, Chunk day_29_chunk_01)\n- Post-launch UI fix | Emma | “I'll include the post-launch UI fix.” (Day 29, Chunk day_29_chunk_01)\n- Deployment reliability and rollback-related observations | John | “I'll document deployment reliability and any rollback-related observations.” (Day 29, Chunk day_29_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.48148148148148145,
+          "reason": "The score is 0.48 because the context is only partly relevant. It contains owner-specific contributions that answer the input, such as \"I'll compile error rates, checkout latency, payment failures, notification retries, and inventory latency\" and \"Ryan agreed with the load test recommendation and will prepare a full scenario using the latest build.\" However, many other statements are unrelated status updates or scheduling notes, such as \"Monitoring configuration is frozen\" and \"tomorrow's release-candidate freeze goes ahead,\" which do not say who is bringing what.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to its sources!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the input question about who is bringing what to the first week review. Great job staying focused on the request!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "order confirmation was crawling at one point.. what caused it, howd we fix it, and did the fix actually hold up?",
+      "retrieved_chunks": [
+        "day_15_chunk_01",
+        "day_05_chunk_02",
+        "day_07_chunk_01",
+        "day_06_chunk_01",
+        "day_23_chunk_01",
+        "day_05_chunk_01"
+      ],
+      "answer": "The slowdown was caused by the order-confirmation API waiting on a downstream notification: “The API waits for a downstream notification before returning the final response” (Day 6, day_06_chunk_01). They moved notifications to an asynchronous path with retry handling; the change was implemented in staging, and the second load test showed it held up: “Order confirmation latency is stable under the target concurrency” (Day 7, day_07_chunk_01).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.5846153846153846,
+          "reason": "The score is 0.58 because the context contains some directly relevant information: it identifies the cause ('The API waits for a downstream notification before returning the final response' and 'order confirmation became slower as concurrency increased'), the fix ('The asynchronous notification change is implemented in staging'), and a partial answer on whether it held ('The second load test is much better, and order confirmation latency is stable under the target concurrency'). However, most of the context is irrelevant, including rollback procedures, dashboards, payment sandbox limits, frontend checks, and inventory metrics. It also leaves the fix unverified, since the team plans to 'rerun the load test tomorrow.'",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of it addresses the input's questions about the order confirmation slowdown: its cause, the fix applied, and whether that fix held up. Nothing is left over that distracts from the request, so there is no basis for lowering the score.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "why did we end up pushing back the launch date?",
+      "retrieved_chunks": [
+        "day_04_chunk_02",
+        "day_05_chunk_02",
+        "day_02_chunk_02",
+        "day_01_chunk_01",
+        "day_04_chunk_01",
+        "day_30_chunk_02"
+      ],
+      "answer": "The retrieved context does not confirm that the launch was pushed back or explain why; on October 9, Josh said, “The launch date remains unchanged for now” (Day 5, Chunk day_05_chunk_02).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.3709677419354839,
+          "reason": "The score is 0.37 because most of the retrieval context is irrelevant to why the launch was pushed back. Many statements report passing tests, finished tasks, or future improvements, such as 'All critical payment and refund scenarios passed' and 'Production deployment is ready.' Only a few statements address the causes, such as 'Our critical blockers right now are payment webhook confirmation, inventory performance, production deployment, and the remaining checkout UI work' and 'Slow responses occur in the inventory service when multiple orders hit the same product at the same time.' Several relevant statements, like 'The launch date remains October 30,' state the current date rather than explaining a change.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the input question about why the launch date was pushed back. Since nothing in the output drifts off-topic, there is no deduction to explain, and the response is fully focused on the question asked.",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "did the second deploy rehearsal hit the same problem as the first one?",
+      "retrieved_chunks": [
+        "day_22_chunk_01",
+        "day_15_chunk_01",
+        "day_14_chunk_01",
+        "day_12_chunk_01",
+        "day_27_chunk_01",
+        "day_07_chunk_01"
+      ],
+      "answer": "No. The first rehearsal had a delayed notification-worker restart, but in the later rehearsal John said, “None. Deployment and rollback completed within the expected procedure” (Day 22, day_22_chunk_01).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.3088235294117647,
+          "reason": "The score is 0.31 because most of the retrieval context covers unrelated topics such as UI fixes, dashboards, alerting, and production traffic, and none of that addresses whether the second rehearsal repeated the first one's problem. The few relevant statements are only partly useful: 'The application rollback succeeded, but the notification worker took longer than expected to restart' points to a rehearsal issue, but 'None. Deployment and rollback completed within the expected procedure' and 'The notification worker also passed its readiness check' never clearly compare the second rehearsal to the first.",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1.0,
+          "reason": "The score is 1.00 because no contradictions were found, meaning the actual output aligns fully with the retrieval context. Nicely done, the response stays faithful to the source material from start to finish!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses whether the second deploy rehearsal encountered the same problem as the first. Great job staying focused on the question!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "how much faster did that inventory query get, and did it stay fast once we were live?",
+      "retrieved_chunks": [
+        "day_03_chunk_01",
+        "day_30_chunk_01",
+        "day_05_chunk_02",
+        "day_02_chunk_01",
+        "day_05_chunk_01",
+        "day_28_chunk_01"
+      ],
+      "answer": "The query’s average response time fell from about 2.8 seconds to 420 milliseconds—about 2.38 seconds faster (“the average response time dropped from about 2.8 seconds to 420 milliseconds,” Day 3, Chunk day_03_chunk_01). Yes, it stayed fast live: “production performance has remained stable” (Day 30, Chunk day_30_chunk_01).",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.31343283582089554,
+          "reason": "The score is 0.31 because most of the retrieval context concerns checkout, payment, webhook, mobile, and launch-QA topics, such as 'I ran the mobile regression tests' and 'The refund webhook sends a completion event'. Only a few statements address the question, including 'The benchmark shows the average response time dropped from about 2.8 seconds to 420 milliseconds' (speed gain) and 'Production performance has remained stable' and 'Inventory queries are performing close to the optimized benchmark' (post-launch speed).",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses both the speed improvement of the inventory query and whether that performance held once the system went live. Great work staying fully on-topic!",
+          "success": true
+        }
+      ]
+    },
+    {
+      "question": "what all did we do to prevent duplicate orders or charging a customer twice?",
+      "retrieved_chunks": [
+        "day_11_chunk_01",
+        "day_10_chunk_01",
+        "day_09_chunk_01",
+        "day_06_chunk_01",
+        "day_23_chunk_01",
+        "day_01_chunk_01"
+      ],
+      "answer": "We implemented idempotency for checkout and linked the same key to the payment request, then verified that repeat requests don’t create another order or charge. A permanent regression-suite addition was planned, but its completion isn’t confirmed.\n\n- Checkout idempotency | Adam | Completed | “Idempotency handling is implemented for checkout requests.” (Day 10, day_10_chunk_01)\n- Payment idempotency link | Adam | Completed | “I've connected the checkout request key to the payment request.” (Day 11, day_11_chunk_01)\n- Concurrent checkout test | Olivia | Completed | “I tested concurrent requests for the same order key. Only one order is created.” (Day 10, day_10_chunk_01)\n- Repeated payment test | Sophia | Completed | “I tested a repeated payment request in the sandbox. The provider returned the original transaction instead of creating another charge.” (Day 11, day_11_chunk_01)\n- Duplicate-order regression tests | Ryan | Passing | “The duplicate-order regression tests are passing.” (Day 10, day_10_chunk_01)\n- Add the repeated-payment case to the permanent regression suite | Ryan | Not confirmed | “I'll add that case to the permanent payment regression suite.” (Day 11, day_11_chunk_01)",
+      "metrics": [
+        {
+          "name": "Contextual Relevancy",
+          "score": 0.3333333333333333,
+          "reason": "The score is 0.33 because most of the retrieval context is off-topic: many statements cover alerting, UI progress, release dates, and incident procedures, such as 'We also need an alert if duplicate requests suddenly spike' and 'The deployment checklist has been updated'. Only a minority directly address the input, including 'The payment provider supports idempotency keys', 'Only one order is created', and 'Sophia tested a repeated payment request in the sandbox, and the provider returned the original transaction instead of creating another charge.'",
+          "success": false
+        },
+        {
+          "name": "Faithfulness",
+          "score": 1,
+          "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!",
+          "success": true
+        },
+        {
+          "name": "Answer Relevancy",
+          "score": 1,
+          "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the question about preventing duplicate orders or double charges. Nice work staying tightly on topic!",
+          "success": true
+        }
+      ]
+    }
+  ]
+}

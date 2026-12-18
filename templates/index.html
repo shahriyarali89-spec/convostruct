@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1017">
+    <title>ConvoStruct — Conversation Intelligence</title>
+    <link rel="icon" type="image/png" href="/static/convostruct-logo.png">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a class="brand" href="/">
+            <img
+                class="brand-logo"
+                src="/static/convostruct-logo.png"
+                alt="ConvoStruct logo"
+            >
+            <span class="brand-text">
+                ConvoStruct
+                <small>Conversation Intelligence</small>
+            </span>
+        </a>
+
+        <button class="new-chat" id="new-chat">
+            <span>＋</span> New chat
+        </button>
+
+        <p class="side-label">WORKSPACE</p>
+        <button class="nav-item active" id="chat-nav">
+            <span>◈</span> Ask questions
+        </button>
+        <button class="nav-item" id="source-nav" aria-current="false">
+            <span>▤</span>
+            Knowledge source
+        </button>
+        <button class="nav-item" id="about-nav" aria-current="false">
+            <span>ⓘ</span>
+            About
+        </button>
+            
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            <div><strong>RAG system</strong><small>API connection configured</small></div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow" id="page-eyebrow">CONVERSATION INTELLIGENCE</span>
+                <h1 id="page-title">Ask your conversations</h1>
+            </div>
+
+            <div class="topbar-brand">
+                <img
+                    src="/static/convostruct-logo.png"
+                    alt=""
+                    class="topbar-logo"
+                >
+                <h2>ConvoStruct</h2>
+                <span class="version">V1.0</span>
+            </div>
+        </header>
+        <div class="workspace">
+            <section id="chat-view" class="chat-view">
+                <div class="chat-scroll" id="chat-scroll">
+                    <div id="welcome" class="welcome">
+                        <div class="welcome-symbol">✳</div>
+                        <h2>Your conversations,<br><span>made useful.</span></h2>
+                        <p>Ask questions. Find decisions. Uncover the next steps in your project discussions.</p>
+
+                        <div class="suggestion-grid">
+                            <button class="suggestion" data-question="Give me an update about frontend.">
+                                <span class="suggestion-icon purple">◷</span>
+                                <strong>Project updates</strong>
+                                <small>Frontend progress through launch</small>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+                            <button class="suggestion" data-question="What decisions were made about async notifications, database rollbacks, and alert thresholds?">
+                                <span class="suggestion-icon blue">◇</span>
+                                <strong>Key decisions</strong>
+                                <small>Architecture, rollbacks, and alerts</small>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+                            <button class="suggestion" data-question="Who is responsible for each part of the first-week production review?">
+                                <span class="suggestion-icon teal">♧</span>
+                                <strong>Team responsibilities</strong>
+                                <small>Owner breakdown for week-one review</small>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+                            <button class="suggestion" data-question="What follow-up tasks remained after NovaCart launched on October 30?">
+                                <span class="suggestion-icon amber">☷</span>
+                                <strong>Post-launch tasks</strong>
+                                <small>Remaining fixes and next-sprint items</small>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+                </div>
+
+                <div class="composer-area">
+                    <form id="question-form" class="composer">
+                        <textarea id="question" rows="1" maxlength="2000"
+                            placeholder="Ask anything about your conversations..." required></textarea>
+                        <div class="composer-footer">
+                            <span>Answers generated from your conversation data</span>
+                            <button type="submit" id="ask-button" aria-label="Send question">↑</button>
+                        </div>
+                    </form>
+                    <p class="disclaimer">AI-generated answers may occasionally be inaccurate.</p>
+                </div>
+            </section>
+
+            <section id="source-view" class="workspace-page source-view" hidden aria-labelledby="source-page-title">
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR DATA</span>
+                    <h2 id="source-page-title">Knowledge source</h2>
+                    <p>Manage and view the conversation data used by your RAG application.</p>
+                </div>
+
+                <div class="source-page-grid">
+                    <div class="source-card source-main-card">
+                        <div class="file-row">
+                            <div class="file-icon">TXT</div>
+                            <div class="file-details">
+                                <strong id="source-filename">conversation.txt</strong>
+                                <small id="source-metadata">Loading file details...</small>
+                            </div>
+                        </div>
+                        <div class="source-status"><span class="online-dot"></span> Current knowledge source</div>
+                        <button id="toggle-source" class="source-toggle" aria-expanded="false">View contents <span>⌄</span></button>
+                    </div>
+
+                    <div class="source-side-stack">
+                        <div class="upload-card">
+                            <div class="upload-symbol">＋</div>
+                            <div><strong>Add a knowledge source</strong><p>Bring more conversations into your workspace.</p></div>
+                            <button id="upload-button">Upload TXT <span>↗</span></button>
+                            <span class="coming-soon">COMING SOON</span>
+                        </div>
+                        <div class="source-info">
+                            <span>ⓘ</span>
+                            <p>This workspace currently uses its existing Qdrant collection. Viewing the source does not re-ingest it.</p>
+                        </div>
+                        <div class="source-footer"><span class="online-dot"></span> Source API configured</div>
+                    </div>
+                </div>
+
+                <div id="source-content-card" class="source-content-card" hidden>
+                    <div class="source-content-header">
+                        <strong>File contents</strong>
+                        <button id="copy-source">Copy</button>
+                    </div>
+                    <pre id="source-content">Loading conversation...</pre>
+                </div>
+            </section>
+
+            <section id="about-view" class="workspace-page about-view" hidden aria-labelledby="about-page-title">
+                            <div class="about-hero">
+                                <img src="/static/convostruct-logo.png" alt="ConvoStruct logo" class="about-page-logo">
+                                <span class="eyebrow">CONVERSATION INTELLIGENCE</span>
+                                <h2 id="about-page-title">About ConvoStruct</h2>
+                                <p class="about-version">Turn conversations into useful answers, decisions, and actionable insights.</p>
+                                <span class="about-version-pill">Version 1.0</span>
+                            </div>
+            
+                            <div class="about-section">
+                                <h3>What is ConvoStruct?</h3>
+                                <p>
+                                    ConvoStruct transforms multi-day project conversations into grounded answers, key decisions, and actionable insights using an <strong>Advanced Hybrid RAG</strong> pipeline. Conversations are split with day-aware chunking (preserving date headers and timestamps), indexed in <strong>Qdrant</strong>, and queried through parallel <strong>BM25 keyword search</strong> and <strong>dense vector search</strong>. Candidate results are merged with <strong>Reciprocal Rank Fusion (RRF)</strong> and refined by a <strong>Cross-Encoder reranker</strong> so the top 6 most relevant chunks reach the LLM.
+                                </p>
+                                <p>
+                                    Evaluated with <strong>DeepEval</strong> across a 20-question golden dataset, the retriever achieved <strong>100% Contextual Recall</strong> and <strong>91.08% Contextual Precision</strong>, while the end-to-end RAG Triad pipeline scored <strong>100% Answer Relevancy</strong> and <strong>100% Faithfulness</strong>.
+                                </p>
+                            </div>
+            
+                            <div class="about-section">
+                                <h3>Core features</h3>
+                                <div class="about-feature-grid">
+                                    <article class="about-feature-card">
+                                        <span class="about-feature-icon purple">⌕</span>
+                                        <div><h4>Hybrid retrieval &amp; reranking</h4><p>Combines BM25 lexical matching, Qdrant vector search, RRF, and Cross-Encoder reranking.</p></div>
+                                    </article>
+                                    <article class="about-feature-card">
+                                        <span class="about-feature-icon blue">◇</span>
+                                        <div><h4>Grounded AI answers</h4><p>Generates answers backed by verbatim quotes and exact day/chunk citations.</p></div>
+                                    </article>
+                                    <article class="about-feature-card">
+                                        <span class="about-feature-icon teal">☷</span>
+                                        <div><h4>Decisions and action items</h4><p>Identifies project decisions, task ownership, and multi-day status updates.</p></div>
+                                    </article>
+                                </div>
+                            </div>
+            
+                            <div class="about-section">
+                                <h3>Technology stack</h3>
+                                <div class="tech-stack">
+                                    <span>FastAPI</span>
+                                    <span>Advanced RAG (BM25 + Vector Search)</span>
+                                    <span>RRF &amp; Cross-Encoder Reranker</span>
+                                    <span>LangChain</span>
+                                    <span>Qdrant</span>
+                                    <span>DeepEval</span>
+                                    <span>LLM</span>
+                                    <span>HTML · CSS · JavaScript</span>
+                                </div>
+                            </div>
+                        </section>            
+        </div>
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/static/script.js"></script>
+</body>
+</html>

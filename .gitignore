@@ -1,0 +1,31 @@
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+api_key.py
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# DeepEval cache and temporary results
+.deepeval/
+
+# Qdrant runtime lock file
+qdrant_data/.lock
+
+# IDE settings
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db

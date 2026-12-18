@@ -1,0 +1,82 @@
+[
+  {
+    "question": "how many test cases was QA still sitting on at the start?",
+    "ideal_answer": "QA had 23 test cases left, mostly for payments, refunds, and concurrent orders."
+  },
+  {
+    "question": "what did emma need from the checkout api?",
+    "ideal_answer": "Emma needed the final API response format because the checkout response did not contain the delivery estimate required by the UI."
+  },
+  {
+    "question": "so are we keeping the blue checkout button or is it changing?",
+    "ideal_answer": "The team is not keeping the blue checkout button; they chose a darker green version because the design team said the current button's contrast was not ideal."
+  },
+  {
+    "question": "that payment page was messed up on small phones, did anyone fix it?",
+    "ideal_answer": "Emma fixed the mobile payment layout issue, and the smaller-screen test now passes."
+  },
+  {
+    "question": "where are the prod secrets supposed to live? pls dont say git",
+    "ideal_answer": "Production secrets belong in the deployment secret manager and are not committed to Git. John configured the secret manager, and secrets are now referenced only through it."
+  },
+  {
+    "question": "what if someone keeps firing an old webhook at us again and again, are we covered?",
+    "ideal_answer": "Timestamp validation and replay protection are complete, and the security regression tests pass, including repeated webhook events."
+  },
+  {
+    "question": "who caught that we could end up with double orders?",
+    "ideal_answer": "Olivia noticed that two identical checkout requests could reach the order service almost simultaneously, and Mike pointed out that this could create duplicate orders even if inventory stayed consistent."
+  },
+  {
+    "question": "if a release goes bad can we just roll the db back too?",
+    "ideal_answer": "Database rollback should not be relied on for normal application releases because some database migrations are irreversible, and Olivia agreed to document forward-compatible migration requirements."
+  },
+  {
+    "question": "are we gonna get pinged every single time someone's card gets declined?",
+    "ideal_answer": "Alerting should avoid normal declines and focus on abnormal changes, using a relative increase compared with the normal baseline."
+  },
+  {
+    "question": "why wont the load test show how payments really behave in prod?",
+    "ideal_answer": "The payment sandbox has rate limits, so the load test does not represent production payment traffic perfectly."
+  },
+  {
+    "question": "day before the freeze, was anything still missing from the release checklist?",
+    "ideal_answer": "The release checklist still needed the final documentation links, and John said he would add them before the end of the day."
+  },
+  {
+    "question": "once the release candidate got locked, can we still sneak changes in?",
+    "ideal_answer": "Only critical fixes should be considered after the release candidate is frozen."
+  },
+  {
+    "question": "how is support supposed to know if a payment got declined, is stuck pending or went thru?",
+    "ideal_answer": "Support needs a way to identify the payment state. The order API already exposes it internally, and Emma updated the customer-facing status text to make it clearer without exposing internal details."
+  },
+  {
+    "question": "on launch day, what time did we officially launch and were there any critical defects?",
+    "ideal_answer": "NovaCart officially launched on October 30 at 09:30, error rates remained normal, inventory response times were within the expected range, and no critical production defects were reported."
+  },
+  {
+    "question": "whos bringing what to the first week review?",
+    "ideal_answer": "Daniel: error rates, checkout latency, payment failures, notification retries, and inventory latency. Olivia: inventory performance comparison between the original baseline and production. Adam: API reliability and webhook rejection metrics. Sophia: payment-provider behavior and refund completion rates. Ryan: production incidents and customer-impacting defects. Emma: the post-launch UI fix. John: deployment reliability and rollback-related observations. Mike asked to include the number of five-second checkout threshold breaches."
+  },
+  {
+    "question": "order confirmation was crawling at one point.. what caused it, howd we fix it, and did the fix actually hold up?",
+    "ideal_answer": "Order confirmation slowed down under load because the API waited for a downstream notification before returning the final response. Adam changed the flow so the order is confirmed first and the notification is processed asynchronously, with failed notifications marked for retry. In the second load test, order confirmation latency was stable under the target concurrency."
+  },
+  {
+    "question": "why did we end up pushing back the launch date?",
+    "ideal_answer": "The launch date was not pushed back; October 30 was kept as the launch date, to be reassessed only if the load test exposed a critical issue, and NovaCart launched successfully as planned."
+  },
+  {
+    "question": "did the second deploy rehearsal hit the same problem as the first one?",
+    "ideal_answer": "In the first rehearsal, the application rollback succeeded but the notification worker took longer than expected to restart. A readiness check was added, and the second rehearsal, using the frozen release candidate, had no issues: deployment and rollback completed within the expected procedure and the notification worker passed its readiness check."
+  },
+  {
+    "question": "how much faster did that inventory query get, and did it stay fast once we were live?",
+    "ideal_answer": "The query optimization reduced the average response time from about 2.8 seconds to 420 milliseconds. After launch, inventory performance remained stable under production traffic, with queries performing close to the optimized benchmark."
+  },
+  {
+    "question": "what all did we do to prevent duplicate orders or charging a customer twice?",
+    "ideal_answer": "Idempotency handling was added to checkout requests so concurrent requests with the same order key create only one order, and duplicate-order regression tests passed. The checkout request key was also connected to the payment request so a repeated payment request returns the original transaction instead of creating another charge."
+  }
+]
